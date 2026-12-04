@@ -36,7 +36,19 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            if "~" in 원값:
+                시작, 끝 = 원값.split("~")
+                시작시, 시작분 = map(int, 시작.split(":"))
+                끝시, 끝분 = map(int, 끝.split(":"))
+                if not (0 <= 시작시 < 24 and 0 <= 시작분 < 60
+                        and 0 <= 끝시 < 24 and 0 <= 끝분 < 60):
+                    raise ValueError
+                시작분 = 시작시 * 60 + 시작분
+                끝분 = 끝시 * 60 + 끝분
+                총분 = (끝분 - 시작분) % 1440
+                값 = 총분 // 60 if 총분 % 60 == 0 else 총분 / 60
+            else:
+                값 = int(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
